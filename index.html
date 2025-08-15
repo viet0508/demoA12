@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenFarmer Package</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #f0f2f5 0%, #e1e8ed 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Căn giữa nội dung footer */
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    /* Container cho nút Contact Now */
+    .contact-container {
+      position: relative;
+      margin-top: 15px;
+    }
+
+    /* Nút Contact Now chính */
+    .contact-now-btn {
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 25px;
+      border: 2px solid #fff;
+      background: linear-gradient(45deg, #27C499, #00BCD4);
+      color: #fff;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(39, 196, 153, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .contact-now-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(39, 196, 153, 0.5);
+      background: linear-gradient(45deg, #00BCD4, #27C499);
+    }
+
+    /* Popup container */
+    .contact-popup {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      padding: 15px;
+      margin-top: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      min-width: 200px;
+    }
+
+    /* Hiển thị popup khi hover */
+    .contact-container:hover .contact-popup {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mũi tên popup */
+    .contact-popup::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 8px solid #fff;
+    }
+
+    /* Container cho các nút trong popup */
+    .popup-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Định dạng chung cho nút liên hệ trong popup */
+    .popup-link {
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border: 2px solid;
+      background-color: #fff;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* Nút Zalo trong popup */
+    .popup-zalo {
+      color: #0068ff;
+      border-color: #0068ff;
+    }
+
+    .popup-zalo:hover {
+      color: #fff;
+      background: #0068ff;
+      border-color: #0068ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 104, 255, 0.3);
+    }
+
+    /* Nút WhatsApp trong popup */
+    .popup-whatsapp {
+      color: #25d366;
+      border-color: #25d366;
+    }
+
+    .popup-whatsapp:hover {
+      color: #fff;
+      background: #25d366;
+      border-color: #25d366;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Định dạng tên dự án */
+    .project-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Định dạng cho footer chính */
+    .footer-main {
+      padding: 25px;
+      background: linear-gradient(-45deg, #27C499, #00BCD4, #2196F3, #1877F2, #27C499, #4FC3F7);
+      background-size: 300% 300%;
+      animation: softGradient 4s ease-in-out infinite;
+      backdrop-filter: blur(20px);
+      border: 1px solid hsla(0, 0%, 100%, .38);
+      border-radius: 20px;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      box-shadow: 0 6px 25px rgba(39, 196, 153, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    img {
+      max-width: 25%;
+      height: auto;
+      border-radius: 40%;
+    }
+
+    /* Định dạng văn bản "Trust - Quality - Security" */
+    .typewriter-text {
+      font-family: Arial, sans-serif;
+      color: #fff;
+      font-size: 1.2rem;
+      white-space: nowrap;
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    /* 🎨 HIỆU ỨNG MÀU CHÍNH */
+
+    /* Animation keyframe cho gradient */
+    @keyframes softGradient {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Hiệu ứng ánh sáng overlay */
+    .footer-main::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .contact-popup {
+        min-width: 180px;
+        padding: 12px;
+      }
+      
+      .popup-link {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .contact-now-btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+      }
+      
+      .project-name {
+        font-size: 1.3rem;
+      }
+      
+      .footer-main {
+        padding: 20px;
+      }
+      
+      body {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <footer class="footer-main">
+    <div class="footer-content">
+      <div class="project-name" style="padding-top:10px;">GenFarmer Package</div>
+      <div>
+        <span class="typewriter-text" style="padding-top:5px;">Trust • Quality • Security</span>
+      </div>
+      <div class="contact-container">
+        <div class="contact-now-btn">
+          📞 Contact Now
+        </div>
+        <div class="contact-popup">
+          <div class="popup-buttons">
+            <a href="https://zalo.me/your-zalo-id" class="popup-link popup-zalo" target="_blank">
+              📱 Zalo
+            </a>
+            <a href="https://wa.me/your-whatsapp-number" class="popup-link popup-whatsapp" target="_blank">
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
